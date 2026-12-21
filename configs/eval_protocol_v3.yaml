@@ -1,0 +1,29 @@
+# Frozen evaluation protocol for final_holdout_v3 (N=200: 100 NQ + 100 HotpotQA)
+
+evaluation:
+  seed: 101
+  max_response_length: 3072
+  max_model_len: 4096
+  fit_cap_tokens: 768
+  val_batch_size: 2
+  gpu_memory_utilization: 0.45
+  answer_loop:
+    enabled: true
+    constrain_answer_only: true
+    min_tokens: 256
+    answer_only_reserve: 417
+
+corpus:
+  file: "${GREPSEEK_CORPUS_ROOT}/wiki_corpus.jsonl"
+  approx_size_gb: 14
+
+scoring:
+  automatic_reward: "v2d"
+  f1_threshold: 0.5
+  natural_multiplier: 1.1
+  strict_evidence: "truncated_visible_context_word_boundary"
+  blind_evaluation:
+    lock_before_unseal: true
+    hash_algorithm: "sha256"
+    bootstrap_resamples: 10000
+    bootstrap_unit: "qid"

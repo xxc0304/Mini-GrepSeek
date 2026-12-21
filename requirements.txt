@@ -1,0 +1,15 @@
+# Core CPU modules (reward, scoring, rft_filter, bootstrap, unit tests, offline_demo)
+# use only the Python 3.10+ standard library.
+
+# Optional: GPU diagnostics & LoRA merge verification
+# torch>=2.4.0
+# transformers>=4.51.0
+# peft>=0.14.0
+# pandas>=2.0.0
+# pyarrow>=15.0.0
+# pyyaml>=6.0
+
+# Optional: Full SFT / GRPO training & vLLM rollout (see docs/reproduction.md)
+# verl (Apache-2.0)
+# vllm
+# ray

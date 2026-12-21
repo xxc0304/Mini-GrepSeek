@@ -1,0 +1,31 @@
+# SFT configuration for Qwen3.5-4B (SP=1 fix for SDPA + GatedDeltaNet)
+# Based on the verified 2x L40S 48GB SP=1 run (best checkpoint: step 100).
+
+model:
+  base_model: "${GREPSEEK_MODEL_PATH}"
+  attn_implementation: "sdpa"
+  dtype: "bfloat16"
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.0
+
+parallel:
+  n_gpus: 2
+  ulysses_sequence_parallel_size: 1   # CRITICAL: SP=2 + SDPA breaks Qwen3.5 linear_attn & cross-rank context
+  use_remove_padding: true
+  gradient_checkpointing: true
+  enable_activation_offload: false
+
+training:
+  train_file: "${GREPSEEK_TRAIN_FILES}"
+  max_length: 8192
+  truncation: "error"
+  global_batch_size: 8
+  micro_batch_size_per_gpu: 1
+  lr: 1.0e-4
+  lr_schedule: "constant"
+  warmup_ratio: 0.05
+  total_steps: 150
+  save_freq: 50
+  recommended_checkpoint_step: 100
